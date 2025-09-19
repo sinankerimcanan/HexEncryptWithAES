@@ -1,0 +1,222 @@
+<div class="aes-container">
+  <div class="header">
+    <div class="header-icon">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 1L3 5V11C3 16.55 6.84 21.74 12 23C17.16 21.74 21 16.55 21 11V5L12 1Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="header-content">
+      <h1>AES-256 Şifreleme Aracı</h1>
+      <p>Güvenli veri şifreleme ve çözümleme platformu</p>
+    </div>
+  </div>
+
+  <div class="main-content">
+    <div class="input-section">
+      <h2>
+        <svg class="section-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8L14 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M14 2V8H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Giriş Parametreleri
+      </h2>
+
+      <div class="form-grid">
+        <div class="form-group hex-group">
+          <label for="hexString">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 7V4C4 3.46957 4.21071 2.96086 4.58579 2.58579C4.96086 2.21071 5.46957 2 6 2H18C18.5304 2 19.0391 2.21071 19.4142 2.58579C19.7893 2.96086 20 3.46957 20 4V7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="4" y="7" width="16" height="13" rx="1" ry="1" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            Hex Verisi
+            <span class="required">*</span>
+          </label>
+          <textarea 
+            id="hexString"
+            [(ngModel)]="hexString" 
+            placeholder="Hex verilerini satır satır girin:&#10;:10293128312931928391023812&#10;:1212412412536236236AFCD1D&#10;:129381209312841902851092859&#10;:231278941298419284018209481"
+            class="form-textarea hex-textarea"
+            [class.error]="hexString.length > 0 && hexString.length < 32"
+            rows="8"
+          ></textarea>
+          <div class="input-help hex-help">
+            <div class="help-row">
+              <svg class="help-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                <path d="M12 16V12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M12 8H12.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Her satır ':' ile başlamalı ve hex karakterler içermeli</span>
+            </div>
+            <div class="help-row" *ngIf="hexString.length > 0 && hexString.length < 32">
+              <svg class="help-icon error" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                <line x1="15" y1="9" x2="9" y2="15" stroke="currentColor" stroke-width="2"/>
+                <line x1="9" y1="9" x2="15" y2="15" stroke="currentColor" stroke-width="2"/>
+              </svg>
+              <span class="error-text">Hex string en az 32 karakter olmalıdır</span>
+            </div>
+          </div>
+          <div class="hex-stats">
+            <div class="stat-item">
+              <span class="stat-label">Karakter:</span>
+              <span class="stat-value">{{ hexString.length }}</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Satır:</span>
+              <span class="stat-value">{{ getLineCount(hexString) }}</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Geçerli:</span>
+              <span class="stat-value" [class.valid]="isValidHexFormat(hexString)" [class.invalid]="!isValidHexFormat(hexString)">
+                {{ isValidHexFormat(hexString) ? 'Evet' : 'Hayır' }}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="projectId">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Proje ID
+          </label>
+          <input 
+            id="projectId"
+            type="text" 
+            [(ngModel)]="projectId" 
+            placeholder="Proje kimliği"
+            class="form-input"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="datetime">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+              <polyline points="12,6 12,12 16,14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Zaman Damgası
+          </label>
+          <input 
+            id="datetime"
+            type="text" 
+            [(ngModel)]="datetime" 
+            placeholder="yyyyMMddHHmmss"
+            class="form-input"
+          />
+          <div class="input-help">Format: yyyyMMddHHmmss</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="action-section">
+      <div class="button-group">
+        <button 
+          (click)="encrypt()" 
+          class="btn btn-primary"
+          [disabled]="hexString.length < 32"
+        >
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Şifrele
+        </button>
+        <button 
+          (click)="decrypt()" 
+          class="btn btn-secondary"
+          [disabled]="!cipher"
+        >
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 15L12 9L6 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Çöz
+        </button>
+        <button 
+          (click)="generateRealisticHex()" 
+          class="btn btn-outline"
+        >
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2"/>
+            <path d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Test Hex
+        </button>
+        <button 
+          (click)="resetForm()" 
+          class="btn btn-danger"
+        >
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 6H5H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M8 6V4C8 3.46957 8.21071 2.96086 8.58579 2.58579C8.96086 2.21071 9.46957 2 10 2H14C14.5304 2 15.0391 2.21071 15.4142 2.58579C15.7893 2.96086 16 3.46957 16 4V6M19 6V20C19 20.5304 18.7893 21.0391 18.4142 21.4142C18.0391 21.7893 17.5304 22 17 22H7C6.46957 22 5.96086 21.7893 5.58579 21.4142C5.21071 21.0391 5 20.5304 5 20V6H19Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Sıfırla
+        </button>
+      </div>
+    </div>
+
+    <div class="results-section" *ngIf="cipher || plain">
+      <div class="result-card" *ngIf="cipher">
+        <div class="result-header">
+          <h3>
+            <svg class="section-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Şifrelenmiş Veri
+          </h3>
+          <button class="copy-btn" (click)="copyToClipboard(cipher)">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2" stroke="currentColor" stroke-width="2"/>
+              <path d="M5 15H4C3.46957 15 2.96086 14.7893 2.58579 14.4142C2.21071 14.0391 2 13.5304 2 13V4C2 3.46957 2.21071 2.96086 2.58579 2.58579C2.96086 2.21071 3.46957 2 4 2H13C13.5304 2 14.0391 2.21071 14.4142 2.58579C14.7893 2.96086 15 3.46957 15 4V5" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            Kopyala
+          </button>
+        </div>
+        <div class="result-content">
+          <textarea readonly class="result-textarea cipher">{{ cipher }}</textarea>
+          <div class="result-info">
+            <span class="info-badge">Base64</span>
+            <span class="char-count">{{ cipher.length }} karakter</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-card success" *ngIf="plain">
+        <div class="result-header">
+          <h3>
+            <svg class="section-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M18 15L12 9L6 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Çözülmüş Veri
+          </h3>
+          <button class="copy-btn" (click)="copyToClipboard(plain)">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2" stroke="currentColor" stroke-width="2"/>
+              <path d="M5 15H4C3.46957 15 2.96086 14.7893 2.58579 14.4142C2.21071 14.0391 2 13.5304 2 13V4C2 3.46957 2.21071 2.96086 2.58579 2.58579C2.96086 2.21071 3.46957 2 4 2H13C13.5304 2 14.0391 2.21071 14.4142 2.58579C14.7893 2.96086 15 3.46957 15 4V5" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            Kopyala
+          </button>
+        </div>
+        <div class="result-content">
+          <div class="plain-text">{{ plain }}</div>
+          <div class="result-info">
+            <span class="info-badge success">Başarılı</span>
+            <span class="char-count">{{ plain.length }} karakter</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="security-info">
+      <svg class="security-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 1L3 5V11C3 16.55 6.84 21.74 12 23C17.16 21.74 21 16.55 21 11V5L12 1Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>AES-256 CBC modu ile güvenli şifreleme</span>
+    </div>
+  </div>
+</div>
